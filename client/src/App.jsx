@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import ErrorBoundary from "./components/ErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AgentRoute from "./components/AgentRoute";
 
@@ -37,7 +38,7 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <>
+    <ErrorBoundary>
       <Toaster position="top-right" />
       <BrowserRouter>
         <Routes>
@@ -245,7 +246,7 @@ function App() {
 
         </Routes>
       </BrowserRouter>
-    </>
+    </ErrorBoundary>
   );
 }
 

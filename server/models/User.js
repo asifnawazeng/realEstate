@@ -22,12 +22,29 @@ const userSchema = new mongoose.Schema(
             minlength: 6,
         },
 
+        phone: {
+            type: String,
+            trim: true,
+            default: "",
+        },
+
+        profileImage: {
+            url: {
+                type: String,
+                default: "",
+            },
+            public_id: {
+                type: String,
+                default: "",
+            },
+        },
+
         role: {
             type: String,
             enum: ["user", "agent", "admin"],
             default: "user",
         },
-        
+
         favorites: [
             {
                 type: mongoose.Schema.Types.ObjectId,
